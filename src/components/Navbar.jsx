@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
+import logo from "../assets/Logo.png";
 
 const Navbar = () => {
     const [open, setOpen] = useState(false);
@@ -15,20 +16,12 @@ const Navbar = () => {
                 <div className="flex justify-between items-center h-20">
 
                     {/* LOGO */}
-                    <NavLink to="/" className="flex items-center gap-3">
+                    <NavLink to="/" className="flex items-center">
                         <img
-                            src="/logo.png"
+                            src={logo}
                             alt="Logo"
-                            className="w-14 h-14 rounded-full border-2 border-white"
+                            className="h-16 w-auto object-contain"
                         />
-                        <div>
-                            <h1 className="text-xl font-bold tracking-wide">
-                                ANKIT SINGH & CO.
-                            </h1>
-                            <p className="text-sm tracking-widest opacity-90">
-                                Tax Consultant
-                            </p>
-                        </div>
                     </NavLink>
 
                     {/* DESKTOP MENU */}
@@ -38,6 +31,7 @@ const Navbar = () => {
                         <NavLink to="/service" className={linkClass}>SERVICE</NavLink>
                         <NavLink to="/gallery" className={linkClass}>GALLERY</NavLink>
                         <NavLink to="/appointment" className={linkClass}>APPOINTMENT</NavLink>
+                        <NavLink to="/contact" className={linkClass}>CONTACT</NavLink>
                     </ul>
 
                     {/* MOBILE BUTTON */}
@@ -59,6 +53,7 @@ const Navbar = () => {
                         <NavLink to="/service" onClick={() => setOpen(false)}>SERVICE</NavLink>
                         <NavLink to="/gallery" onClick={() => setOpen(false)}>GALLERY</NavLink>
                         <NavLink to="/appointment" onClick={() => setOpen(false)}>APPOINTMENT</NavLink>
+                        <NavLink to="/contact" onClick={() => setOpen(false)}>CONTACT</NavLink>
                     </ul>
                 </div>
             )}
